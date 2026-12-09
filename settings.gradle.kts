@@ -43,7 +43,7 @@ stonecutter {
             versions(versions.filter { stonecutter.eval(it, "<=1.20.1") })
         }
         branch("neoforge") {
-            versions(versions.filter { stonecutter.eval(it, ">=1.20.4") && stonecutter.eval(it, "<26.4") })
+            versions(versions.filter { stonecutter.eval(it, ">=1.20.4") })
         }
     }
 }
