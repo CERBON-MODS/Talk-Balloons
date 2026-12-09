@@ -1,2 +1,2 @@
-## [1.6.6] - 2026-10-13
-- Fix balloons appearing in inventory on 1.21.6+
+## [1.6.7] - 2026-12-9
+- Update to Minecraft 26.4
