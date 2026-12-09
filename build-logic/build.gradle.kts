@@ -19,4 +19,8 @@ dependencies {
     implementation("dev.kikugie:stonecutter:${libs.versions.stonecutter.get()}")
     implementation("me.modmuss50:mod-publish-plugin:${libs.versions.mod.publish.get()}")
     implementation("com.gradleup.shadow:shadow-gradle-plugin:${libs.versions.shadow.get()}")
+    implementation("com.google.guava:guava:33.0.0-jre")
+    implementation("org.ow2.asm:asm:9.11.1")
+    implementation("org.ow2.asm:asm-commons:9.11.1")
+    implementation("com.google.code.gson:gson:2.15.0")
 }

@@ -62,7 +62,7 @@ object TBConfigManager {
             .xmap({ it.map(Function.identity(), Function.identity()) }, { Either.left(it) })
     }
     //? } else {
-    /*private fun <T> withAlternative(primary: Codec<T>, alternative: Codec<out T>): Codec<T>
+    /*private fun <T : Any> withAlternative(primary: Codec<T>, alternative: Codec<out T>): Codec<T>
         = Codec.withAlternative(primary, alternative)
     *///? }
 }

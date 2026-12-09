@@ -1,31 +1,31 @@
 [versions]
 # https://fabricmc.net/develop/
-fabric-loom = "1.17.+"
+fabric-loom = "1.19.+"
 # https://projects.neoforged.net/neoforged/moddevgradle
-moddevgradle = "2.0.147"
+moddevgradle = "2.0.149"
 # https://kotlinlang.org/docs/releases.html
-kotlin = "2.3.21"
+kotlin = "2.5.0"
 # https://codeberg.org/stonecutter/fletching-table/src/branch/main/build.gradle.kts#L18
 fletching-table = "0.1.0-alpha.22"
 # https://stonecutter.kikugie.dev/
 stonecutter = "0.9.+"
 # https://github.com/GradleUp/shadow/releases
-shadow = "9.4.0"
+shadow = "9.6.1"
 # https://github.com/modmuss50/mod-publish-plugin/blob/main/build.gradle.kts#L13
-mod-publish = "2.2.0"
+mod-publish = "2.2.1"
 
 # https://github.com/FabricMC/Mixin/blob/main/gradle.properties#L7
 mixin = "0.8.7"
 # https://github.com/LlamaLad7/MixinExtras/releases
-mixinextras = "0.5.3"
+mixinextras = "0.5.5"
 
 # https://fabricmc.net/develop/
-fabric-loader = "0.19.2"
+fabric-loader = "0.20.1"
 # https://modrinth.com/mod/fabric-language-kotlin/versions
-fabric-kotlin = "1.13.11+kotlin.2.3.21"
+fabric-kotlin = "1.14.4+kotlin.2.5.0"
 
 # https://modrinth.com/mod/kotlin-lang-forge/versions
-kotlinlangforge = "2.12.0-k2.3.21"
+kotlinlangforge = "2.20.1-k2.5.0"
 
 # https://github.com/BluSpring/SunsetConfig/blob/main/build.gradle.kts#L23
 sunset = "1.3.3"
@@ -33,7 +33,7 @@ sunset = "1.3.3"
 modernnetworking = "2.0.0"
 
 # https://modrinth.com/mod/iris/versions
-iris-moderner = "1.11.6+26.3-fabric"
+iris-moderner = "1.12.3+26.3-fabric"
 iris-modern = "1.8.11+1.21.5-fabric"
 iris-legacy = "1.7.6+1.20.1"
 

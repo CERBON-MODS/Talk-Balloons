@@ -44,7 +44,7 @@ dependencies {
         api("xyz.bluspring.sunset:sunset-config:${libs.versions.sunset.get()}:dfu8")
     }
 
-    if (stonecutter.eval(stonecutter.current.version, ">=26.3")) {
+    if (stonecutter.eval(stonecutter.current.version, "=26.3")) {
         compileOnly(libs.iris.moderner)
     } else if (stonecutter.eval(stonecutter.current.version, ">=1.21.5")) {
         compileOnly(libs.iris.modern)

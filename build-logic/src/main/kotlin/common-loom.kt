@@ -18,15 +18,16 @@ fun Project.setupCommonLoom(module: String) {
     val loom = this.extensions.getByType<LoomGradleExtensionAPI>()
 
     dependencies {
-        "minecraft"("com.mojang:minecraft:${stonecutter.current.version}")
+        val mcVersion = mod.dep("minecraft_override", stonecutter.current.version) as String
+        "minecraft"("com.mojang:minecraft:$mcVersion")
 
         if (shouldRemap()) {
             "mappings"(loom.layered {
                 officialMojangMappings()
 
-                val parchmentVersion = tryFindParchmentSnapshot(stonecutter.current.version)
+                val parchmentVersion = tryFindParchmentSnapshot(mcVersion)
                 if (parchmentVersion != null) {
-                    parchment("org.parchmentmc.data:parchment-${stonecutter.current.version}:$parchmentVersion@zip")
+                    parchment("org.parchmentmc.data:parchment-${mcVersion}:$parchmentVersion@zip")
                 }
             })
         }

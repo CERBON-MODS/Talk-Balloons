@@ -101,7 +101,7 @@ data class BalloonStyle(
                     DataResult.success(it)
             })
         //? } else {
-        /*private fun <T> withAlternative(primary: Codec<T>, alternative: Codec<out T>): Codec<T>
+        /*private fun <T : Any> withAlternative(primary: Codec<T>, alternative: Codec<out T>): Codec<T>
             = Codec.withAlternative(primary, alternative)
         *///? }
     }

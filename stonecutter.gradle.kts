@@ -1,5 +1,5 @@
 import dev.kikugie.fletching_table.extension.FletchingTableExtension
-import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 plugins {
     id("dev.kikugie.stonecutter")
@@ -71,8 +71,12 @@ subprojects {
         sourceCompatibility = java
     }
 
-    project.extensions.configure<KotlinProjectExtension>("kotlin") {
+    project.extensions.configure<KotlinJvmProjectExtension>("kotlin") {
         jvmToolchain(project.minimumJavaVersion)
+
+        compilerOptions {
+            freeCompilerArgs.add("-Xcompanion-blocks-and-extensions")
+        }
     }
 
     tasks.named<Jar>("jar") {

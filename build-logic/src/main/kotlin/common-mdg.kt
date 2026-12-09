@@ -13,7 +13,7 @@ import org.gradle.kotlin.dsl.named
 
 fun Project.configureModDev(extension: ModDevExtension, module: String) {
     val stonecutter = project.extensions.getByType<StonecutterBuildExtension>()
-    val mcVersion = stonecutter.current.version
+    val mcVersion = mod.dep("minecraft_override", stonecutter.current.version) as String
     val parchmentVersion = tryFindParchmentSnapshot(mcVersion)
     if (parchmentVersion != null) {
         extension.parchment {

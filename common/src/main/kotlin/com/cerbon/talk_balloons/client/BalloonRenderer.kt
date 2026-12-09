@@ -22,15 +22,14 @@ import com.cerbon.talk_balloons.util.BalloonData
 
 //? if >= 26.3 {
 /*import com.mojang.renderpearl.api.buffers.GpuBuffer
+//? if >= 26.4 {
+/*import com.mojang.blaze3d.pipeline.RenderPipeline // damn Mojang make up your mind
+*///? } else {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import com.mojang.renderpearl.api.pipeline.BlendFunction
-import com.mojang.renderpearl.api.pipeline.ColorTargetState
-import com.mojang.renderpearl.api.pipeline.CompareOp
-import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.textures.FilterMode
-import com.mojang.renderpearl.api.textures.GpuSampler
-import com.mojang.renderpearl.api.textures.GpuTextureView
+//? }
+import com.mojang.renderpearl.api.*
+import com.mojang.renderpearl.api.pipeline.*
+import com.mojang.renderpearl.api.textures.*
 import net.minecraft.client.gui.font.TextRenderable
 *///? } else {
 //? if >= 1.21.5 {
@@ -103,7 +102,15 @@ import net.minecraft.client.gui.font.glyphs.BakedGlyph
 
 //? }
 
+//? if >= 26.4 {
+/*import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout
+import net.minecraft.client.renderer.RenderPassLayouts
+*///? } else {
 import net.minecraft.client.renderer.RenderPipelines
+//? }
 *///? }
 
 //? if < 1.21.11 {
@@ -129,6 +136,15 @@ import java.util.Optional
 
 //? if >= 1.21.5
 //import java.util.OptionalDouble
+
+import org.joml.Math
+
+//? if >= 26.4 {
+/*@Suppress("UnusedReceiverParameter")
+companion val RenderPipelines.TEXT get() = text(TextParameters(TextRenderPipelineVariant.WORLD, null))
+@Suppress("UnusedReceiverParameter")
+companion val RenderPipelines.GUI_TEXT get() = text(TextParameters(TextRenderPipelineVariant.GUI, null))
+*///? }
 
 object BalloonRenderer {
     //? if < 1.21.9 {
@@ -301,7 +317,7 @@ object BalloonRenderer {
 
         messages.asReversed().forEachIndexed { index, message ->
             val fadeAmount = if (message.ticksToLive > 0 && currentTime - message.creationTime >= (message.ticksToLive * 50) - fadeOutMs)
-                Mth.clamp(((message.ticksToLive * 50) - (currentTime - message.creationTime)) / fadeOutMs.toFloat(), 0f, 1f)
+                Math.clamp(((message.ticksToLive * 50) - (currentTime - message.creationTime)) / fadeOutMs.toFloat(), 0f, 1f)
             else 1f
             val balloonOpacity = ((defaultBalloonOpacity * fadeAmount) * 255).toInt()
                 .coerceAtLeast(10) // funny bug, when we're at 0 the text becomes full opacity
@@ -326,7 +342,7 @@ object BalloonRenderer {
 
             var textDistance = 0
 
-            val balloonWidth = Mth.clamp(greatestTextWidth, config.minBalloonWidth, config.maxBalloonWidth)
+            val balloonWidth = Math.clamp(greatestTextWidth, config.minBalloonWidth, config.maxBalloonWidth)
             val actualBalloonWidth = balloonWidth + (padding * 2) + style.margins.horizontalMargins
             val baseX = -(actualBalloonWidth / 2f)
             val baseY = -((padding - 1f).coerceAtLeast(0f))
@@ -434,10 +450,10 @@ object BalloonRenderer {
             /*val texture = Minecraft.getInstance().textureManager.getTexture(BalloonStyle.BALLOONS_SHEET)
             drawBuffer("Balloon", this.bufferBuilder, meshData,
                 //? if >= 1.21.8 {
-                /*texture.textureView,
+                /*texture.textureView/*? if >= 26.4 {*//*()*//*?}*/,
 
                 //? if >= 1.21.11 {
-                /*texture.sampler,
+                /*texture.sampler/*? if >= 26.4 {*//*()*//*?}*/,
                 *///? }
 
                 *///? } else {
@@ -451,7 +467,8 @@ object BalloonRenderer {
 
             //? if >= 1.21.8 {
             /*for ((textureView, buffer) in textBuffers) {
-                buffer.sortQuads(this.textBufferBuilder, RenderSystem.getProjectionType().vertexSorting())
+                //? if < 26.4
+                buffer.sortQuads(this.textBufferBuilder, RenderSystem.getProjectionType().vertexSorting(), /*? if >= 26.4 {*//*ChunkSectionLayer.CUTOUT*//*?}*/)
                 drawBuffer("Text", this.textBufferBuilder, buffer, textureView,
                     //? if >= 1.21.11 {
                     /*RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST),
@@ -497,7 +514,8 @@ object BalloonRenderer {
         val renderTarget = Minecraft.getInstance().mainRenderTarget
         val encoder = RenderSystem.getDevice().createCommandEncoder()
 
-        meshData.sortQuads(bufferBuilder, RenderSystem.getProjectionType().vertexSorting())
+        //? if < 26.4
+        meshData.sortQuads(bufferBuilder, RenderSystem.getProjectionType().vertexSorting(), /*? if >= 26.4 {*//*ChunkSectionLayer.CUTOUT*//*?}*/)
         RenderSystem.getDevice().createBuffer({ "Talk Balloons $name Vertex Buffer" }, BufferType.VERTICES,
             //? if <= 1.21.5 {
             BufferUsage.DYNAMIC_WRITE,
@@ -515,13 +533,18 @@ object BalloonRenderer {
                 //? if >= 1.21.6 {
                 /*{ "TalkBalloons $name Render Pass" },
                 *///? }
+
+                //? if >= 26.4
+                //RenderPassLayouts.COLOR_DEPTH,
+
                 renderTarget.colorTextureView!!,
                 //? if < 26.2 {
                 OptionalInt.empty(),
                 //? } else {
                 /*Optional.empty(),
                 *///? }
-                renderTarget.depthTextureView!!, OptionalDouble.empty()
+                renderTarget.depthTextureView!!,
+                OptionalDouble.empty()
             ).use { pass ->
                 //? if >= 1.21.8 {
                 /*RenderSystem.bindDefaultUniforms(pass)
@@ -563,7 +586,7 @@ object BalloonRenderer {
                 /*pass.setUniform("Sampler0", textureView, sampler)
                 pass.setUniform("Sampler2", Minecraft.getInstance().gameRenderer.lightmap(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
 
-                pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
+                pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, /*? if >= 26.4 {*//*pass.activeSubpass()*//*? }*/))
                 *///? }
 
                 pass.setVertexBuffer(0, vertexBuffer
@@ -631,7 +654,7 @@ object BalloonRenderer {
             private fun accept(glyph: TextRenderable) {
                 //? if >= 26.2 {
                 /*val consumer = if (isGui) {
-                    val pipeline = glyph.guiPipeline()
+                    val pipeline = glyph.guiPipeline()/*? if >= 26.4 {*//*.pipeline()*//*?}*/
                     consumers.computeIfAbsent(glyph.textureView()) { BufferBuilder(this@BalloonRenderer.textBufferBuilder, pipeline.primitiveTopology, pipeline.getVertexFormatBinding(0)!!) }
                 } else {
                 *///? } else {
